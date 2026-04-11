@@ -1,11 +1,6 @@
-"""
-S.E.N.T.I.N.E.L - Web3 Social Trust Protocol
-FastAPI demo backend with comprehensive social trust features
-"""
-
+from pydantic import BaseModel
+from typing import Optional, List
 from datetime import datetime
-from typing import List
-
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -20,6 +15,25 @@ from models import (
 from database import get_db_session, engine, Base
 from trust_engine import TrustEngine
 from sample_data import generate_sample_data
+from RAG import process_user_query, get_platform_faq, get_knowledge_categories
+
+
+# RAG System Models (commented out - using GUI instead)
+# class ChatQuery(BaseModel):
+#     query: str
+#     cohere_api_key: Optional[str] = None
+
+# class ChatResponse(BaseModel):
+#     response: str
+#     sources: List[dict]
+#     confidence: float
+#     query_type: str
+
+# class FAQResponse(BaseModel):
+#     question: str
+#     answer: str
+#     category: str
+#     keywords: List[str]
 
 Base.metadata.create_all(bind=engine)
 
@@ -77,7 +91,9 @@ async def root():
             "/groups/",
             "/quests/",
             "/leaderboard/",
-            "/rewards/"
+            "/rewards/",
+            "/chat/",
+            "/faq/"
         ]
     }
 
@@ -292,5 +308,54 @@ async def claim_rewards(current_user: str = Depends(get_current_user)):
     
     return {"message": f"Successfully claimed {amount} SNTL tokens"}
 
+
+# RAG System Endpoints
+@app.post("/chat/", response_model=ChatResponse)
+async def chat_with_assistant(chat_query: ChatQuery):
+    """
+    Chat with SENETEL AI assistant
+    Get help with platform features, rewards, trust scores, and avoiding mistakes
+    """
+    try:
+        result = await process_user_query(
+            query=chat_query.query,
+            cohere_api_key=chat_query.cohere_api_key
+        )
+        return ChatResponse(**result)
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error processing query: {str(e)}"
+        )
+
+
+@app.get("/faq/", response_model=List[FAQResponse])
+async def get_faq(category: Optional[str] = None):
+    """
+    Get frequently asked questions about SENETEL
+    Can filter by category: platform, trust, rewards, referral, tasks, mistakes, onboarding, advanced, security
+    """
+    try:
+        faq_data = get_platform_faq(category)
+        return [FAQResponse(**faq) for faq in faq_data]
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error fetching FAQ: {str(e)}"
+        )
+
+
+@app.get("/faq/categories/")
+async def get_faq_categories():
+    """Get all available FAQ categories"""
+    try:
+        categories = get_knowledge_categories()
+        return {"categories": categories}
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error fetching categories: {str(e)}"
+        )
+
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
