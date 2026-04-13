@@ -1,223 +1,59 @@
-# ⚙️ S.E.N.E.T.E.L — Backend
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-> Node.js + Express API server — authentication, social graph, rewards, anti-sybil engine, and real-time infrastructure.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
----
+## About Laravel
 
-## Tech Stack
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-| Tool | Purpose |
-|---|---|
-| Node.js v20 + Express.js | API server framework |
-| TypeScript | End-to-end type safety |
-| PostgreSQL + Prisma ORM | Primary database and type-safe queries |
-| Redis | Caching, session store, leaderboard |
-| Socket.io | Real-time notifications and live feed |
-| SIWE + JWT | Sign-In with Ethereum authentication |
-| graphology | Graph analytics for the Anti-Sybil engine |
-| Pinata SDK | IPFS metadata upload for profiles and groups |
-| Zod | Runtime request validation |
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
----
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Folder Structure
+## Learning Laravel
 
-```
-packages/backend/
-├── src/
-│   ├── api/
-│   │   ├── auth/               # SIWE nonce generation, signature verify, JWT issue
-│   │   ├── users/              # Profile CRUD, Social Passport metadata
-│   │   ├── graph/              # Social connections, followers, referrals
-│   │   ├── groups/             # Group creation, membership, governance
-│   │   ├── rewards/            # Eligibility checks, claim processing
-│   │   ├── quests/             # Quest listing, progress tracking, completion
-│   │   ├── leaderboard/        # SNTL leaderboard endpoints
-│   │   └── sdk/                # External dApp SDK endpoints
-│   ├── trust/
-│   │   ├── engine.ts           # Anti-Sybil core: graphology analysis pipeline
-│   │   ├── signals.ts          # Invite velocity, loop detection, cluster analysis
-│   │   ├── scorer.ts           # Trust Score formula computation
-│   │   ├── fraud.ts            # Fraud flag evaluation and management
-│   │   └── oracle-relay.ts     # Writes scores to TrustOracle.sol on-chain
-│   ├── middleware/
-│   │   ├── auth.ts             # JWT verification middleware
-│   │   ├── rateLimit.ts        # Per-wallet rate limiting (100 req/min)
-│   │   ├── validate.ts         # Zod schema validation middleware
-│   │   └── errorHandler.ts     # Global error handler
-│   ├── services/
-│   │   ├── ipfs.ts             # Pinata upload and retrieval helpers
-│   │   ├── cache.ts            # Redis get/set/invalidate wrappers
-│   │   ├── blockchain.ts       # viem client, contract read helpers
-│   │   └── notifications.ts    # Socket.io event emitters
-│   ├── prisma/
-│   │   └── schema.prisma       # Database schema
-│   ├── lib/
-│   │   ├── constants.ts        # Chain IDs, contract addresses, config
-│   │   └── logger.ts           # Structured logging (pino)
-│   ├── sockets/
-│   │   └── index.ts            # Socket.io server setup and event handlers
-│   └── index.ts                # App entry point
-├── prisma/
-│   └── migrations/             # Auto-generated Prisma migrations
-├── .env.example
-├── Dockerfile
-├── tsconfig.json
-└── package.json
-```
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
 
----
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Database Schema (Overview)
+## Laravel Sponsors
 
-```
-User          — wallet address, username, IPFS avatar CID, bio, created_at
-SocialEdge    — from_address, to_address, type (FRIEND/FOLLOW), created_at
-TrustRecord   — wallet, score, velocity_penalty, cluster_risk, fraud_flagged, updated_at
-Group         — id, name, owner, type (OPEN/CLOSED/TOKEN_GATED), treasury_address
-GroupMember   — group_id, wallet, role (OWNER/ADMIN/MEMBER), joined_at
-Quest         — id, title, type, reward_sntl, eligibility_threshold
-QuestProgress — wallet, quest_id, status, completed_at
-RewardClaim   — wallet, action, amount_sntl, tx_hash, claimed_at
-```
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-Full schema lives in `prisma/schema.prisma`.
+### Premium Partners
 
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js v20+
-- pnpm v9+
-- PostgreSQL 15+ running locally or via Docker
-- Redis 7+ running locally or via Docker
-
-### Quickstart with Docker
-
-```bash
-# From monorepo root — spins up Postgres + Redis
-docker compose up -d postgres redis
-```
-
-### Installation
-
-```bash
-cd packages/backend
-pnpm install
-```
-
-### Environment Variables
-
-Copy `.env.example` to `.env`:
-
-```env
-DATABASE_URL=postgresql://postgres:password@localhost:5432/SENETEL
-REDIS_URL=redis://localhost:6379
-JWT_SECRET=your-secret-here
-JWT_EXPIRES_IN=7d
-
-RPC_URL=https://rpc-mumbai.maticvigil.com   # Or your preferred RPC
-CHAIN_ID=80001
-
-SOCIAL_PASSPORT_ADDRESS=
-SOCIAL_GRAPH_ADDRESS=
-REWARD_ENGINE_ADDRESS=
-TRUST_ORACLE_ADDRESS=
-ORACLE_RELAYER_PRIVATE_KEY=                 # Only for relayer service
-
-PINATA_API_KEY=
-PINATA_SECRET_KEY=
-
-PORT=4000
-```
-
-> ⚠️ Never commit `.env`. The `ORACLE_RELAYER_PRIVATE_KEY` must be stored securely — use a secrets manager in production.
-
-### Running Locally
-
-```bash
-pnpm db:migrate    # Run Prisma migrations
-pnpm db:seed       # Seed development data
-pnpm dev           # Start server with hot-reload at http://localhost:4000
-pnpm build         # Compile TypeScript
-pnpm start         # Run compiled build
-pnpm lint          # ESLint
-pnpm type-check    # TypeScript check
-```
-
----
-
-## API Overview
-
-Base URL: `http://localhost:4000/api/v1`
-
-All authenticated endpoints require the header:
-```
-Authorization: Bearer <jwt>
-```
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| GET | `/auth/nonce` | No | Get SIWE nonce for a wallet |
-| POST | `/auth/verify` | No | Verify SIWE signature, return JWT |
-| GET | `/users/:address` | No | Get user profile |
-| PUT | `/users/profile` | Yes | Update profile metadata |
-| GET | `/graph/:address` | No | Get social connections |
-| POST | `/graph/connect` | Yes | Send connection request |
-| GET | `/groups` | No | List public groups |
-| POST | `/groups` | Yes | Create a group |
-| POST | `/groups/:id/join` | Yes | Join a group |
-| GET | `/rewards/claimable/:address` | No | Get claimable SNTL |
-| POST | `/rewards/claim` | Yes | Claim reward |
-| GET | `/quests` | No | List active quests |
-| GET | `/trust/:address` | No | Get trust score and fraud flag |
-| GET | `/leaderboard` | No | Top wallets by SNTL earned |
-| GET | `/sdk/check-eligibility` | API Key | SDK: check reward eligibility |
-| GET | `/sdk/get-trust-score` | API Key | SDK: get trust score |
-| POST | `/sdk/claim-reward` | API Key | SDK: trigger reward claim |
-
-Full API spec: see `../docs/api-spec.md`.
-
----
-
-## Anti-Sybil Engine
-
-The trust engine lives in `src/trust/` and runs as a background job every 10 minutes.
-
-**Pipeline:**
-```
-1. Fetch referral graph from The Graph subgraph
-2. Load graph into graphology in-memory instance
-3. Run signal detectors (velocity, loops, clusters)
-4. Compute Trust Score per wallet
-5. Evaluate fraud flag thresholds
-6. Persist to TrustRecord table (Postgres)
-7. Relay updated scores to TrustOracle.sol via oracle-relay.ts
-```
-
-To run the engine manually during development:
-```bash
-pnpm trust:run
-```
-
----
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
 
 ## Contributing
 
-1. Pick an issue labelled `backend` or `good-first-issue`.
-2. Branch off `main`: `git checkout -b feat/your-feature-name`
-3. Always add a Zod schema for new request bodies in `middleware/validate.ts`.
-4. Never put business logic in route handlers — use service functions.
-5. Run `pnpm lint` and `pnpm type-check` before opening a PR.
-6. PRs require approval from the **Backend Lead** before merging.
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
----
+## Code of Conduct
 
-## Resources
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-- [Prisma Docs](https://www.prisma.io/docs)
-- [graphology Docs](https://graphology.github.io)
-- [SIWE Spec](https://eips.ethereum.org/EIPS/eip-4361)
-- [S.E.N.E.T.E.L PRD](../docs/PRD.md)
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

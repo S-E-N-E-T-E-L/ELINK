@@ -1,12 +1,12 @@
-# SENETEL<p align="center">
+# <p align="center">
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=34&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=900&lines=S.E.N.T.I.N.E.L;Web3+Social+Trust+Protocol;Decentralized+Identity+Infrastructure;AI+%7C+Blockchain+%7C+Social+Graph" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=34&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=900&lines=ELINK;Web3+Social+Trust+Protocol;Decentralized+Identity+Infrastructure;AI+%7C+Blockchain+%7C+Social+Graph" />
 
 </p>
 
 <p align="center">
 
-# 🛡️ S.E.N.T.I.N.E.L
+# 🛡️ ExtraOrdinary-link
 
 ### **Open Social Infrastructure for Web3**
 
@@ -40,11 +40,11 @@
 
 # 🌐 Overview
 
-**S.E.N.T.I.N.E.L** is a **Web3 social trust protocol** that builds **relationship-based infrastructure for decentralized communities.**
+**Elink** is a **Web3 social trust protocol** that builds **relationship-based infrastructure for decentralized communities.**
 
 Traditional Web3 interactions rely on **anonymous wallets**.
 
-S.E.N.T.I.N.E.L introduces:
+Elink introduces:
 
 * 🪪 **Social Passport Identity**
 * 📊 **Trust Graph Engine**
@@ -288,7 +288,7 @@ Foundry Smart Contract Framework
 
 # 🤝 Contributing
 
-S.E.N.T.I.N.E.L is an **open-source community initiative**.
+Elink is an **open-source community initiative**.
 
 We welcome developers, researchers, and Web3 builders.
 
@@ -314,14 +314,14 @@ MIT License
 # 🌍 Community
 
 🌐 Website — Coming Soon
-💻 GitHub — https://github.com/S-E-N-E-T-E-L
+💻 GitHub — https://github.com/ELINK
 💬 Discord — Coming Soon
 
 ---
 
 <p align="center">
 
-## 🛡️ S.E.N.T.I.N.E.L
+## 🛡️ ELINK
 
 **Building the Social Trust Layer for Web3**
 
